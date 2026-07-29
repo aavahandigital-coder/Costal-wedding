@@ -1,0 +1,189 @@
+.our-journey {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #f7f3ec;
+  padding: 100px 60px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.journey-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 72px;
+  color: #1e3a5f;
+  margin-bottom: 4px;
+}
+
+.journey-lemon {
+  width: 82px;
+  margin: 0 auto 50px;
+  display: block;
+}
+
+.path-wrapper {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  height: 90px;
+}
+
+.path-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.plane-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: offset-distance;
+}
+
+.journey-stops {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.journey-stop {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stop-image-wrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.stop-shadow {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 16px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 75%);
+  filter: blur(4px);
+  z-index: -1;
+}
+
+.stop-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stop-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1e3a5f;
+  margin-top: 16px;
+  display: inline-block;
+}
+
+.stop-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-top: 10px;
+}
+
+.stop-date {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #888;
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .journey-stops {
+    flex-direction: column;
+    align-items: center;
+  }
+  .path-wrapper {
+    display: none;
+  }
+}
+/* ... all your existing CSS stays exactly as-is above ... */
+
+/* ===== RESPONSIVE ADDITIONS ===== */
+@media (max-width: 1024px) {
+  .our-journey {
+    padding: 90px 40px;
+  }
+  .journey-heading {
+    font-size: 56px;
+  }
+  .journey-lemon {
+    width: 60px;
+  }
+  .stop-image-wrapper {
+    width: 170px;
+    height: 170px;
+  }
+}
+
+@media (max-width: 900px) {
+  .our-journey {
+    padding: 80px 30px;
+  }
+  .journey-stops {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+  .path-wrapper {
+    display: none;
+  }
+  .stop-image-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .journey-heading {
+    font-size: 40px;
+  }
+  .journey-lemon {
+    width: 44px;
+    margin-bottom: 36px;
+  }
+  .stop-image-wrapper {
+    width: 170px;
+    height: 170px;
+  }
+  .stop-title {
+    font-size: 15px;
+  }
+  .stop-date {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .journey-heading {
+    font-size: 32px;
+  }
+  .stop-image-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+}

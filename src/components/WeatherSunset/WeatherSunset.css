@@ -1,0 +1,356 @@
+.weather-sunset {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 100px 60px;
+}
+
+.weather-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.weather-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  animation: weather-kenburns 18s ease-in-out infinite alternate;
+}
+
+@keyframes weather-kenburns {
+  0% { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-1.5%, -1%); }
+}
+
+.weather-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.55) 100%);
+}
+
+.weather-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.weather-petal {
+  position: absolute;
+}
+
+.weather-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.weather-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 72px;
+  color: #1e3a5f;
+  margin-bottom: 4px;
+}
+
+.weather-lemon {
+  width: 82px;
+  margin: 0 auto 50px;
+  display: block;
+}
+
+.weather-carousel-wrapper {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.weather-carousel-viewport {
+  flex: 1;
+  overflow: visible;
+}
+
+.weather-carousel-track {
+  display: flex;
+  cursor: grab;
+}
+
+.weather-carousel-track:active {
+  cursor: grabbing;
+}
+
+.weather-card-outer {
+  flex-shrink: 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.weather-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+  padding: 30px 20px 26px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.weather-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.weather-card-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 37px;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 6px;
+}
+
+.weather-card-title {
+  font-size: 21px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.weather-card-desc {
+  font-size: 12px;
+  color: #888;
+}
+
+.weather-expand-hint {
+  display: block;
+  margin-top: 12px;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #b8860b;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.weather-card:hover .weather-expand-hint {
+  opacity: 1;
+}
+
+.weather-arrow {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #e4ddd0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 3;
+}
+
+.weather-arrow:hover {
+  transform: scale(1.12);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.weather-arrow:active {
+  transform: scale(0.94);
+}
+
+.weather-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.weather-dot-btn {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.weather-dot {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+}
+
+/* Full-screen expanded overlay */
+.weather-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 30, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.weather-expanded-card {
+  position: relative;
+  width: min(600px, 90vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #fdfaf6;
+  border-radius: 16px;
+  padding: 60px 50px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+.weather-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #f3ede2;
+  color: #1e3a5f;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weather-expanded-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transform: scale(1.8);
+}
+
+.weather-expanded-title {
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.weather-expanded-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 24px;
+}
+
+.weather-expanded-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+@media (max-width: 700px) {
+  .weather-carousel-wrapper {
+    gap: 8px;
+  }
+  .weather-arrow {
+    width: 34px;
+    height: 34px;
+  }
+  .weather-expanded-card {
+    padding: 40px 24px;
+  }
+}
+/* ... all your existing CSS stays exactly as-is above ... */
+
+/* ===== RESPONSIVE ADDITIONS ===== */
+@media (max-width: 1024px) {
+  .weather-heading {
+    font-size: 56px;
+  }
+  .weather-lemon {
+    width: 60px;
+  }
+  .weather-card-value {
+    font-size: 28px;
+  }
+  .weather-card-title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .weather-sunset {
+    padding: 80px 24px;
+  }
+  .weather-heading {
+    font-size: 42px;
+  }
+  .weather-lemon {
+    width: 46px;
+    margin-bottom: 30px;
+  }
+  .weather-card-value {
+    font-size: 22px;
+  }
+  .weather-card-title {
+    font-size: 13px;
+  }
+  .weather-expand-hint {
+    font-size: 13px;
+  }
+  .weather-expanded-card {
+    padding: 44px 28px;
+    width: 92vw;
+  }
+  .weather-expanded-value {
+    font-size: 24px;
+  }
+  .weather-expanded-desc {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .weather-carousel-wrapper {
+    gap: 6px;
+  }
+  .weather-arrow {
+    width: 32px;
+    height: 32px;
+  }
+  .weather-card {
+    padding: 22px 14px 18px;
+  }
+  .weather-card-value {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 480px) {
+  .weather-heading {
+    font-size: 34px;
+  }
+  .weather-expanded-card {
+    padding: 36px 20px;
+  }
+  .weather-expanded-icon {
+    transform: scale(1.3);
+  }
+}

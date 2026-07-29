@@ -1,0 +1,267 @@
+.welcome {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #fdfaf6;
+  overflow: hidden;
+  padding: 100px 60px;
+}
+
+.petals-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+}
+
+.petal-float-wrapper {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+.welcome-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.welcome-text {
+  flex: 1;
+  min-width: 320px;
+  max-width: 460px;
+}
+
+.welcome-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 82px;
+  color: #b23a6b;
+  margin-bottom: 5px;
+}
+
+.welcome-subheading {
+  font-size: 33px;
+  letter-spacing: 3px;
+  color: #3a3a3a;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.welcome-divider {
+  width: 70px;
+  height: 1px;
+  background: #b23a6b;
+  opacity: 0.5;
+  margin-bottom: 22px;
+  transform-origin: left;
+}
+
+.welcome-paragraph {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  line-height: 1.7;
+  color: #444;
+}
+
+.welcome-visual {
+  position: relative;
+  flex: 1;
+  min-width: 320px;
+  max-width: 480px;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Centered composition — envelope, passport, and card all positioned
+   relative to this single stage so they line up together */
+.envelope-stage {
+  position: relative;
+  width: 640px;
+  height: 520px;
+}
+
+.envelope-body {
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: 1;
+}
+
+.envelope-flap {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: 5;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+}
+
+.card-shadow {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65%;
+  height: 26px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 70%);
+  z-index: 1;
+  filter: blur(5px);
+}
+
+.passport-card {
+  position: absolute;
+  bottom: 90px;
+  left: 2%;
+  transform: translateX(-50%);
+  width: 96%;
+  height: 65%;
+  z-index: 2;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+}
+
+.savedate-card {
+  position: absolute;
+  bottom: 120px;
+  left: 66%;
+  transform: translateX(-50%);
+  width: 64%;
+  height: 75%;
+  z-index: 3;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.passport-shimmer-label {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  z-index: 4;
+  text-align: center;
+}
+
+.shimmer-gold {
+  font-size: 19px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  background: linear-gradient(
+    100deg,
+    #fff3d0 20%,
+    #d4af37 40%,
+    #fff3d0 60%,
+    #d4af37 100%
+  );
+  background-size: 250% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer-gold-sweep 4s linear infinite;
+}
+
+@keyframes shimmer-gold-sweep {
+  0% { background-position: 200% center; }
+  100% { background-position: -50% center; }
+}
+
+@media (max-width: 900px) {
+  .welcome-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .welcome-divider {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .envelope-stage {
+    width: 280px;
+    height: 360px;
+  }
+}
+/* ... all your existing CSS stays exactly as-is above ... */
+
+/* ===== RESPONSIVE ADDITIONS ===== */
+@media (max-width: 1024px) {
+  .welcome {
+    padding: 90px 30px;
+  }
+  .welcome-heading {
+    font-size: 60px;
+  }
+  .welcome-subheading {
+    font-size: 22px;
+  }
+  .welcome-paragraph {
+    font-size: 20px;
+  }
+  .envelope-stage {
+    width: 460px;
+    height: 400px;
+  }
+}
+
+@media (max-width: 900px) {
+  .welcome-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .welcome-divider {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .envelope-stage {
+    width: 340px;
+    height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome {
+    padding: 70px 18px;
+  }
+  .welcome-heading {
+    font-size: 42px;
+  }
+  .welcome-subheading {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+  .welcome-paragraph {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .envelope-stage {
+    width: 280px;
+    height: 320px;
+  }
+  .shimmer-gold {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .welcome-heading {
+    font-size: 34px;
+  }
+  .envelope-stage {
+    width: 230px;
+    height: 280px;
+  }
+}

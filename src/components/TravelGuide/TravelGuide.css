@@ -1,0 +1,254 @@
+.travel-guide {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #fdfaf6;
+  padding: 100px 60px;
+}
+
+.travel-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Left info panel */
+.info-panel {
+  flex: 1;
+  min-width: 300px;
+  max-width: 340px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  padding: 36px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-left: 12px;
+  border-left: 3px solid transparent;
+  transition: border-color 0.35s ease, background 0.35s ease;
+  border-radius: 4px;
+  cursor: default;
+}
+
+.info-row:hover {
+  border-left-color: #d4af37;
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.info-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f3ede2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.info-label {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 4px;
+}
+
+.info-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #777;
+}
+
+/* Right map panel */
+.map-panel {
+  position: relative;
+  flex: 1.4;
+  min-width: 400px;
+  height: 500px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.route-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.map-pin-wrapper {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+}
+
+.map-pin {
+  width: 18px;
+  height: 18px;
+  background: #b23a6b;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.map-pin-dot {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+.pin-ripple {
+  position: absolute;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #b23a6b;
+  z-index: -1;
+}
+
+.map-pin-label {
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: #1e3a5f;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.map-compass {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 60px;
+  z-index: 4;
+}
+
+.map-coast-label {
+  position: absolute;
+  bottom: 30px;
+  left: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #1e3a5f;
+  line-height: 1.3;
+  z-index: 3;
+}
+
+.map-boat {
+  position: absolute;
+  bottom: 60px;
+  right: 90px;
+  z-index: 3;
+}
+
+@media (max-width: 900px) {
+  .travel-inner {
+    flex-direction: column;
+  }
+  .info-panel, .map-panel {
+    max-width: 100%;
+    min-width: 100%;
+  }
+}
+
+/* ... all your existing CSS stays exactly as-is above ... */
+
+/* ===== RESPONSIVE ADDITIONS ===== */
+@media (max-width: 1024px) {
+  .travel-guide {
+    padding: 90px 30px;
+  }
+  .map-panel {
+    min-width: 100%;
+    height: 420px;
+  }
+  .info-panel {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .travel-inner {
+    flex-direction: column;
+  }
+  .info-panel, .map-panel {
+    max-width: 100%;
+    min-width: 100%;
+  }
+  .map-panel {
+    height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .travel-guide {
+    padding: 70px 16px;
+  }
+  .info-panel {
+    padding: 26px 20px;
+    gap: 20px;
+  }
+  .info-label {
+    font-size: 11px;
+  }
+  .info-desc {
+    font-size: 12px;
+  }
+  .map-panel {
+    height: 320px;
+  }
+  .map-compass {
+    width: 44px;
+  }
+  .map-coast-label {
+    font-size: 12px;
+    bottom: 16px;
+    left: 14px;
+  }
+  .map-pin-label {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 400px) {
+  .map-panel {
+    height: 280px;
+  }
+  .info-panel {
+    padding: 20px 16px;
+  }
+}

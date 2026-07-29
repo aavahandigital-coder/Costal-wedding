@@ -1,0 +1,297 @@
+.thankyou {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 40px;
+}
+
+.thankyou-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.thankyou-bg-image {
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/images/thankyou/thankyou-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  animation: thankyou-kenburns 20s ease-in-out infinite alternate;
+}
+
+@keyframes thankyou-kenburns {
+  0% { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.14) translate(-1.5%, -1%); }
+}
+
+.thankyou-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20,15,10,0.15) 0%, rgba(20,15,10,0.45) 100%);
+}
+
+.thankyou-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.light-ray {
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 233, 184, 0) 0%,
+    rgba(255, 233, 184, 0.5) 50%,
+    rgba(255, 233, 184, 0) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+  filter: blur(20px);
+}
+
+.thankyou-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.thankyou-particle {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe9b8 0%, rgba(255, 233, 184, 0) 70%);
+  opacity: 0.7;
+  animation-name: thankyou-float-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes thankyou-float-up {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(-100vh) translateX(24px); opacity: 0; }
+}
+
+.thankyou-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: #fff;
+  max-width: 900px;
+}
+
+.thankyou-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 84px;
+  margin-bottom: 6px;
+}
+
+.thankyou-heart {
+  display: block;
+  font-size: 40px;
+  color: #f3d98b;
+  margin-bottom: 14px;
+}
+
+.thankyou-subheading {
+  font-size: 23px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  margin-bottom: 60px;
+  color: #f0f0f0;
+}
+
+.thankyou-footer {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.footer-col {
+  min-width: 180px;
+  text-align: left;
+}
+
+.footer-title {
+  font-size: 21px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: #f3d98b;
+  margin-bottom: 14px;
+}
+
+.footer-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.footer-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #f0f0f0;
+  margin-bottom: 10px;
+}
+
+.footer-line svg {
+  flex-shrink: 0;
+}
+
+.footer-map-link {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #f3d98b;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.footer-map-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background: #f3d98b;
+  transition: width 0.35s ease;
+}
+
+.footer-map-link:hover::after {
+  width: 100%;
+}
+
+.thankyou-signature {
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 500;
+  color: #f0f0f0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 26px;
+  display: inline-block;
+}
+
+@media (max-width: 700px) {
+  .thankyou-heading {
+    font-size: 46px;
+  }
+  .thankyou-footer {
+    gap: 40px;
+  }
+  .footer-col {
+    text-align: center;
+    min-width: 140px;
+  }
+  .footer-icons {
+    justify-content: center;
+  }
+}
+/* ... all your existing CSS stays exactly as-is above ... */
+
+/* ===== RESPONSIVE ADDITIONS ===== */
+@media (max-width: 1024px) {
+  .thankyou-heading {
+    font-size: 64px;
+  }
+  .thankyou-heart {
+    font-size: 30px;
+  }
+  .thankyou-subheading {
+    font-size: 18px;
+  }
+  .footer-title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .thankyou {
+    padding: 80px 24px;
+  }
+  .thankyou-heading {
+    font-size: 48px;
+  }
+  .thankyou-heart {
+    font-size: 24px;
+  }
+  .thankyou-subheading {
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+  }
+  .thankyou-footer {
+    gap: 36px;
+    margin-bottom: 36px;
+  }
+  .footer-col {
+    text-align: center;
+    min-width: 140px;
+  }
+  .footer-icons {
+    justify-content: center;
+  }
+  .footer-title {
+    font-size: 14px;
+  }
+  .footer-line {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .thankyou {
+    padding: 60px 16px;
+  }
+  .thankyou-heading {
+    font-size: 36px;
+  }
+  .thankyou-subheading {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+  .thankyou-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+  .thankyou-signature {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}

@@ -1,0 +1,455 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #0d2b45;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-bg-image {
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/images/hero/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  animation: kenburns-hero 14s ease-in-out infinite alternate;
+}
+
+@keyframes kenburns-hero {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 22, 38, 0.55) 0%,
+    rgba(8, 22, 38, 0.25) 45%,
+    rgba(8, 22, 38, 0) 70%
+  );
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe9b8 0%, rgba(255, 233, 184, 0) 70%);
+  opacity: 0.7;
+  animation-name: float-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(20px);
+    opacity: 0;
+  }
+}
+
+.hero-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 40px;
+  padding: 28px 48px;
+  transition: padding 0.4s ease, background 0.4s ease;
+}
+
+.hero-nav--scrolled {
+  padding: 14px 48px;
+  background: rgba(8, 22, 38, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-link-item {
+  position: relative;
+}
+
+.nav-link {
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 500;
+  cursor: pointer;
+  padding-bottom: 4px;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background: #f3d98b;
+  transition: width 0.35s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.hamburger {
+  background: none;
+  border: none;
+  width: 26px;
+  height: 18px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.hamburger--open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger--open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger--open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 70px;
+  right: 48px;
+  z-index: 4;
+  background: rgba(8, 22, 38, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu-link {
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  padding: 14px 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.mobile-menu-link:last-child {
+  border-bottom: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 90px;
+  max-width: 560px;
+}
+
+.hero-tag {
+  font-family: 'Great Vibes', cursive;
+  color: #f3d98b;
+  font-size: 34px;
+  margin-bottom: 6px;
+}
+
+.hero-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    100deg,
+    #ffffff 30%,
+    #f3d98b 45%,
+    #ffffff 55%,
+    #ffffff 100%
+  );
+  background-size: 250% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 4.5s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -50% center; }
+}
+
+.hero-date {
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+}
+
+.hero-location {
+  color: #e5e5e5;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  margin-bottom: 28px;
+}
+
+.countdown-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.countdown-box {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  width: 62px;
+  padding: 10px 0;
+  text-align: center;
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0px rgba(243, 217, 139, 0); }
+  50% { box-shadow: 0 0 14px rgba(243, 217, 139, 0.35); }
+}
+
+.countdown-number-wrapper {
+  height: 26px;
+  overflow: hidden;
+  position: relative;
+}
+
+.countdown-number {
+  display: block;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.countdown-label {
+  display: block;
+  color: #e5e5e5;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.button-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.begin-btn {
+  background: #1e3a5f;
+  color: #fff;
+  border: none;
+  padding: 14px 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.begin-btn:hover {
+  background: #274a75;
+  box-shadow: 0 0 20px rgba(243, 217, 139, 0.4);
+}
+
+.scroll-chevron {
+  color: #fff;
+  font-size: 20px;
+  margin-left: 6px;
+}
+
+.curtain {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: #0d2b45;
+  z-index: 10;
+}
+
+.curtain-top {
+  top: 0;
+}
+
+.curtain-bottom {
+  bottom: 0;
+}
+
+/* Slide-up transition overlay for "Begin the Journey" */
+.journey-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #0d2b45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journey-transition-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #f3d98b;
+  opacity: 0.9;
+}
+/* ... all your existing CSS stays exactly as-is above ... */
+
+/* ===== RESPONSIVE ADDITIONS ===== */
+@media (max-width: 1024px) {
+  .hero-content {
+    padding-left: 50px;
+    max-width: 480px;
+  }
+  .hero-names {
+    font-size: 38px;
+  }
+  .hero-nav {
+    padding: 22px 30px;
+    gap: 24px;
+  }
+  .nav-links {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .hero-nav {
+    justify-content: space-between;
+    padding: 18px 24px;
+  }
+  .hero-content {
+    padding-left: 30px;
+    padding-right: 30px;
+    max-width: 100%;
+  }
+  .hero-tag {
+    font-size: 26px;
+  }
+  .hero-names {
+    font-size: 30px;
+    letter-spacing: 1px;
+  }
+  .hero-date {
+    font-size: 13px;
+  }
+  .hero-location {
+    font-size: 11px;
+    margin-bottom: 20px;
+  }
+  .countdown-box {
+    width: 52px;
+    padding: 8px 0;
+  }
+  .countdown-number {
+    font-size: 16px;
+  }
+  .begin-btn {
+    padding: 12px 24px;
+    font-size: 11px;
+  }
+  .journey-transition-text {
+    font-size: 22px;
+    padding: 0 20px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .hero-tag {
+    font-size: 22px;
+  }
+  .hero-names {
+    font-size: 24px;
+  }
+  .countdown-row {
+    gap: 8px;
+  }
+  .countdown-box {
+    width: 46px;
+  }
+  .countdown-number {
+    font-size: 14px;
+  }
+  .countdown-label {
+    font-size: 8px;
+  }
+  .hero-nav {
+    padding: 14px 18px;
+  }
+  .mobile-menu {
+    right: 18px;
+    top: 60px;
+  }
+}
